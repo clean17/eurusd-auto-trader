@@ -1,0 +1,12 @@
+# 코어
+APScheduler>=3.10        # 매매 시각 스케줄링 (타임존/DST 지원)
+requests>=2.31           # OANDA REST 호출
+PyYAML>=6.0              # config.yaml 로딩
+pandas>=2.0             # 캔들/지표 계산
+python-dateutil>=2.8     # 시간 보조
+
+# Windows에서 zoneinfo(표준 라이브러리)가 IANA tz DB를 찾으려면 필요
+tzdata>=2024.1
+
+# (선택) OANDA 공식 파이썬 래퍼를 쓰고 싶을 때
+# oandapyV20>=0.7.2

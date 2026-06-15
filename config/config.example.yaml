@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────
+# eurusd-auto-trader 설정 템플릿
+# 실제 사용 시 config.yaml 로 복사하세요. (config.yaml 은 .gitignore 처리됨)
+# 토큰/계정ID는 가급적 환경변수 사용 권장:
+#   OANDA_API_TOKEN, OANDA_ACCOUNT_ID
+# ─────────────────────────────────────────────────────────────
+
+env: practice            # practice(데모) | live(실계좌)
+
+oanda:
+  # 환경변수가 있으면 환경변수가 우선합니다. 여기에 직접 넣지 않는 것을 권장.
+  api_token: "${OANDA_API_TOKEN}"
+  account_id: "${OANDA_ACCOUNT_ID}"
+  instrument: "EUR_USD"
+
+schedule:
+  reference_timezone: "America/New_York"   # DST 기준 타임존(미국). EU 기준이면 Europe/Berlin
+  trade_times: ["02:00", "10:00", "18:00"] # 기준 타임존 기준 8시간봉 경계
+  decision_lead_minutes: 1                 # 예정 시각 N분 전에 신호 판단
+  candle_granularity: "H8"                 # 8시간봉
+  display_timezone: "Asia/Seoul"           # 로그 표시용
+
+strategy:                # ── 매매 로직(미정, 추후 보완). 아래는 임시 기본값 ──
+  ma_type: "EMA"         # SMA | EMA
+  fast_ma: 9
+  slow_ma: 21
+  direction: "both"      # both | long_only
+
+risk:
+  units: 1000            # 진입 수량(OANDA EUR 명목). 음수면 숏.
+  stop_loss_mode: "pips" # pips | atr
+  stop_loss_pips: 30
+  stop_loss_atr_mult: 1.5
+  atr_period: 14
+  eval_after_bars: 3     # 진입 후 평가 시작 봉 수 (3봉 이내 판단)
+  max_hold_bars: 5       # 강제 청산 봉 수 (5봉 이내 판단)
+  take_profit_pips: null # null이면 미사용
+
+runtime:
+  dry_run: false         # true면 실제 주문 미전송(로그만)
+  state_file: "state.json"
+  log_file: "trader.log"
+
+# (선택) 알림 — 무료 채널
+notify:
+  enabled: false
+  channel: "telegram"    # telegram | none
+  telegram_bot_token: "${TELEGRAM_BOT_TOKEN}"
+  telegram_chat_id: "${TELEGRAM_CHAT_ID}"
